@@ -20,6 +20,7 @@ import SaleReturn from './sales_return/sale_return_create';
 import SaleReturnList from './sales_return/sale_return_list';
 import ShowData from './dashboard_file/showdata';
 import UpdateItem from './item_file/updateItem';
+import AI from './ai/ai';
 
 function AppContent() {
   // Keep login state in React so it re-renders instantly
@@ -55,6 +56,8 @@ function AppContent() {
                 <Route path='/salereturnlist' element={ isLoggedIn ? <SaleReturnList /> : <Navigate to="/" /> } />
                 <Route path='/showdata' element={ isLoggedIn ? <ShowData /> : <Navigate to="/" /> } />
                 <Route path='/updateItem/:id' element={ isLoggedIn ? <UpdateItem /> : < Navigate to="/" /> } />
+
+                <Route path='/ai' element={ isLoggedIn ? <AI /> : <Navigate to="/" /> } />
 
                 <Route path='/three' element={ isLoggedIn ? <Three/> : <Navigate to="/" /> } />
               </Routes>

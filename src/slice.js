@@ -1,6 +1,7 @@
 import { createAsyncThunk,createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 import api from './api';
+import Three from './three';
 
 export const GetUser = createAsyncThunk('GetUser',async({email,password})=>{
     const res = await api.post("/login/",{
@@ -427,19 +428,32 @@ export const ItemDelete = createAsyncThunk('ItemDelete',async(id,{rejectWithValu
     }
 })
 
+export const AIAsk = createAsyncThunk('AIAsk', async( userQuery ) => {
+    try {
+        const res = await api.post('/ai/askai', {
+            userQuery
+        });
+        return res.data;
+    } catch (error) {
+        console.log("slice", error);
+    }
+}) 
+
+
 const AppSlice = createSlice({
     name:"ApnaERP",
     initialState:{
         token: localStorage.getItem("apna_token") || null ,
         isLoggedIn: !!localStorage.getItem("apna_token"),
-        isloading:false,
-        iserror:false,
-        LoginUser:[],
-        account:[],
-        GstTable:[],
-        Item:[],
-        SaleInvoice:[],
-        purchaseInvoice:[]
+        isloading: false,
+        iserror: false,
+        LoginUser: [],
+        account: [],
+        GstTable: [],
+        Item: [],
+        SaleInvoice: [],
+        purchaseInvoice: [],
+        ai: []
     },
     reducers:{
         loginSuccess:(state,action)=>{
@@ -455,6 +469,24 @@ const AppSlice = createSlice({
         }
     },
     extraReducers:(builder)=>{
+
+        builder.addCase(AIAsk.pending,(state)=>{
+            state.isloading = true;
+        });
+        builder.addCase(AIAsk.fulfilled,(state,action)=>{
+            state.isloading = false;
+
+            if(!Array.isArray(state.ai)){
+                state.ai = [];
+            }
+
+            state.ai.push(action.payload);
+        });
+        builder.addCase(AIAsk.rejected,(state,action)=>{
+            state.iserror = true;
+            console.log("err",action);
+        })
+
 
         builder.addCase(ItemDelete.pending,(state)=>{
             state.isloading = true;

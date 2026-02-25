@@ -226,10 +226,12 @@ const Asider = () => {
                             <p className='font-bold mt-2 lg:text-[17px] xl:text-[18px]'>Dashboard 12</p>
                         </li>
                     </NavLink>
-                    <li className="flex items-center justify-start pl-[15px] gap-[12px] hover:bg-[#3b82f6] hover:shadow-lg transition-all duration-300">
-                        <i className="fa-brands fa-empire lg:text-[30px] xl:text-[32px]"></i>
-                        <p className='font-bold mt-2 lg:text-[17px] xl:text-[18px]'>Dashboard 2</p>
-                    </li>
+                    <NavLink to="/ai" className="nav-link">
+                        <li className="flex items-center justify-start pl-[15px] gap-[12px] hover:bg-[#3b82f6] hover:shadow-lg transition-all duration-300">
+                            <i className="fa-brands fa-empire lg:text-[30px] xl:text-[32px]"></i>
+                            <p className='font-bold mt-2 lg:text-[17px] xl:text-[18px]'>AI</p>
+                        </li>
+                    </NavLink>
                     <li className='flex items-center justify-start pl-[15px] gap-[12px] hover:bg-[#3b82f6] hover:shadow-lg transition-all duration-300' onClick={Open}>
                         <i className="fa-brands fa-empire lg:text-[30px] xl:text-[32px]"></i>
                         <p className='font-bold mt-2 lg:text-[17px] xl:text-[18px]'>Dashboard 3</p>
